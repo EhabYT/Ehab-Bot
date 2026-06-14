@@ -137,8 +137,6 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-# Replit debugger
-.breakpoints
 .git.backup.*
 
 # Database backup artifacts

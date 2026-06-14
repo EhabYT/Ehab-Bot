@@ -54,8 +54,7 @@ export default {
 
             // Post a visible notice in the locked channel (unless it's the same channel)
             await channel.send({
-                embeds: [createEmbed({ title: null, description: null })
-                    .setColor(0xED4245)
+                embeds: [createEmbed({ title: null, description: null, color: 'error' })
                     .setAuthor({ name: '🔒 Channel Locked' })
                     .setDescription(`This channel has been locked by ${interaction.user}.\n**Reason:** ${reason}`)
                     .setTimestamp()
@@ -75,8 +74,7 @@ export default {
             });
 
             await InteractionHelper.safeEditReply(interaction, {
-                embeds: [createEmbed({ title: null, description: null })
-                    .setColor(0xED4245)
+                embeds: [createEmbed({ title: null, description: null, color: 'error' })
                     .setAuthor({ name: '🔒 Channel Locked' })
                     .addFields(
                         { name: '📍 Channel',   value: `${channel}`,          inline: true  },

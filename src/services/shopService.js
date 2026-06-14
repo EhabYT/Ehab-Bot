@@ -1,4 +1,5 @@
 import { EmbedBuilder } from 'discord.js';
+import { getColor } from '../config/bot.js';
 import { shopConfig, shopItems, getItemById, validatePurchase, getCurrentPrice, getItemsInCategory } from '../config/shop/index.js';
 import { logger } from '../utils/logger.js';
 import { getEconomyData, setEconomyData } from '../utils/economy.js';
@@ -151,7 +152,7 @@ class ShopService {
         
         const embed = new EmbedBuilder()
             .setTitle('🛒 Ehab Bot Shop')
-            .setColor('#5865F2')
+            .setColor(getColor('blurple'))
             .setDescription('Browse and purchase items from the shop. Use the buttons to navigate.')
             .setFooter({ text: `Page ${page}` });
 

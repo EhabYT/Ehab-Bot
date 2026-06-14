@@ -130,6 +130,18 @@ class TitanBot extends Client {
     const windowMs = 60000; 
     const maxRequests = this.config.api?.rateLimit?.max || 100;
     
+    setInterval(() => {
+      const cutoff = Date.now() - windowMs;
+      for (const [ip, times] of requestCounts) {
+        const valid = times.filter(t => t > cutoff);
+        if (valid.length === 0) {
+          requestCounts.delete(ip);
+        } else {
+          requestCounts.set(ip, valid);
+        }
+      }
+    }, windowMs);
+    
     app.use((req, res, next) => {
       const ip = req.ip;
       const now = Date.now();

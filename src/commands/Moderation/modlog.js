@@ -177,8 +177,7 @@ export default {
 
             // ── Post header ───────────────────────────────────────────────
             const filterLabel = filterAction ? ` · ${ACTION_EMOJI[filterAction] ?? ''} ${ACTION_LABEL[filterAction] ?? filterAction}s only` : '';
-            const headerEmbed = createEmbed({ title: null, description: null })
-                .setColor(0x5865F2)
+            const headerEmbed = createEmbed({ title: null, description: null, color: 'blurple' })
                 .setAuthor({
                     name: `🛡️ Moderation Digest — ${interaction.guild.name}`,
                     iconURL: interaction.guild.iconURL({ size: 64 }) ?? undefined,

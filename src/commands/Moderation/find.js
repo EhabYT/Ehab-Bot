@@ -85,8 +85,7 @@ export default {
                 return `**${i + 1}.** \`${m.user.tag}\`${nick} · ID \`${m.user.id}\`\n   └ Joined ${joined} · Top role: ${topRole}`;
             });
 
-            const embed = createEmbed({ title: null, description: null })
-                .setColor(0x5865F2)
+            const embed = createEmbed({ title: null, description: null, color: 'blurple' })
                 .setAuthor({ name: `🔍 Member Search — "${query}"` })
                 .addFields({
                     name: `Found ${matches.length} member${matches.length !== 1 ? 's' : ''}${roleFilter ? ` with role ${roleFilter.name}` : ''}${matches.length > MAX_SHOW ? ` (showing first ${MAX_SHOW})` : ''}`,

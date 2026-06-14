@@ -79,8 +79,7 @@ export default {
             // DM the warned user
             if (!silent) {
                 await target.send({
-                    embeds: [createEmbed({ title: null, description: null })
-                        .setColor(0xFFA500)
+                    embeds: [createEmbed({ title: null, description: null, color: 'orange' })
                         .setAuthor({
                             name: `⚠️ You have been warned in ${interaction.guild.name}`,
                             iconURL: interaction.guild.iconURL({ size: 64 }) ?? undefined,

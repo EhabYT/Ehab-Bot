@@ -10,8 +10,7 @@ export default {
 
     async execute(interaction) {
         try {
-            const embed = createEmbed({ title: null, description: null })
-                .setColor(0x5865F2)
+            const embed = createEmbed({ title: null, description: null, color: 'blurple' })
                 .setAuthor({
                     name: '🚑 Support & Help',
                     iconURL: interaction.client.user.displayAvatarURL({ size: 64 }),

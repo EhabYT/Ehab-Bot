@@ -4,6 +4,7 @@
 
 
 import { SlashCommandBuilder, EmbedBuilder, MessageFlags } from 'discord.js';
+import { getColor } from '../../config/bot.js';
 import { logger } from '../../utils/logger.js';
 import { handleInteractionError, TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 import { getUserLevelData, getLevelingConfig, getXpForLevel } from '../../services/leveling.js';
@@ -37,7 +38,7 @@ export default {
         await InteractionHelper.safeEditReply(interaction, {
           embeds: [
             new EmbedBuilder()
-              .setColor('#f1c40f')
+              .setColor(getColor('gold'))
               .setDescription('The leveling system is currently disabled on this server.')
           ],
           flags: MessageFlags.Ephemeral
@@ -94,7 +95,7 @@ export default {
             value: `${progressBar} ${progress}%`
           }
         )
-        .setColor('#2ecc71')
+        .setColor(getColor('emerald'))
         .setTimestamp();
 
       await InteractionHelper.safeEditReply(interaction, { embeds: [embed] });

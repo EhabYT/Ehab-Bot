@@ -7,6 +7,7 @@ import {
   PermissionFlagsBits,
   AttachmentBuilder,
 } from 'discord.js';
+import { getColor } from '../config/bot.js';
 import { getGuildConfig } from './guildConfig.js';
 import { getTicketData, saveTicketData, deleteTicketData, getOpenTicketCountForUser, incrementTicketCounter } from '../utils/database.js';
 import { logger } from '../utils/logger.js';
@@ -912,7 +913,7 @@ export async function deleteTicket(channel, deleter) {
                 const transcriptEmbed = new EmbedBuilder()
                   .setTitle('📜 Ticket Transcript')
                   .setDescription(`Transcript for ticket #${ticketData.id}`)
-                  .setColor('#3498db')
+                  .setColor(getColor('info'))
                   .addFields(
                     { name: 'Ticket ID', value: `\`${ticketData.id}\``, inline: true },
                     { name: 'Channel', value: `#${channel.name}`, inline: true },

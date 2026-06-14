@@ -1,5 +1,5 @@
 #!/bin/bash
-# Map Replit's PG* env vars to the POSTGRES_* names expected by the bot
+# Map PG* env vars to the POSTGRES_* names expected by the bot
 export POSTGRES_HOST="${POSTGRES_HOST:-$PGHOST}"
 export POSTGRES_PORT="${POSTGRES_PORT:-$PGPORT}"
 export POSTGRES_DB="${POSTGRES_DB:-$PGDATABASE}"

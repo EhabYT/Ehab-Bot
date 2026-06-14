@@ -50,12 +50,11 @@ export default {
             // DM the user their unban notice
             if (notify) {
                 await targetUser.send({
-                    embeds: [createEmbed({ title: null, description: null })
-                        .setColor(0x57F287)
-                        .setAuthor({
-                            name: `✅ You have been unbanned from ${guild.name}`,
-                            iconURL: guild.iconURL({ size: 64 }) ?? undefined,
-                        })
+                embeds: [createEmbed({ title: null, description: null, color: 'success' })
+                    .setAuthor({
+                        name: `✅ You have been unbanned from ${guild.name}`,
+                        iconURL: guild.iconURL({ size: 64 }) ?? undefined,
+                    })
                         .addFields(
                             { name: '📝 Reason',    value: reason,                 inline: false },
                             { name: '🛡️ Unbanned by', value: interaction.user.tag, inline: true  },
@@ -66,8 +65,7 @@ export default {
                 }).catch(() => null);
             }
 
-            const responseEmbed = createEmbed({ title: null, description: null })
-                .setColor(0x57F287)
+            const responseEmbed = createEmbed({ title: null, description: null, color: 'success' })
                 .setAuthor({ name: '✅ User Unbanned', iconURL: targetUser.displayAvatarURL({ size: 64 }) })
                 .setThumbnail(targetUser.displayAvatarURL({ size: 128, dynamic: true }))
                 .addFields(

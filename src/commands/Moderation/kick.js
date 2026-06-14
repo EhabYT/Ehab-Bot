@@ -68,12 +68,11 @@ export default {
             // DM before kicking (they lose server access after)
             if (!silent) {
                 await targetUser.send({
-                    embeds: [createEmbed({ title: null, description: null })
-                        .setColor(0xFEE75C)
-                        .setAuthor({
-                            name: `👢 You have been kicked from ${guild.name}`,
-                            iconURL: guild.iconURL({ size: 64 }) ?? undefined,
-                        })
+                embeds: [createEmbed({ title: null, description: null, color: 'warning' })
+                    .setAuthor({
+                        name: `👢 You have been kicked from ${guild.name}`,
+                        iconURL: guild.iconURL({ size: 64 }) ?? undefined,
+                    })
                         .addFields(
                             { name: '📝 Reason',    value: reason,                 inline: false },
                             { name: '🛡️ Kicked by', value: interaction.user.tag,  inline: true  },
@@ -99,8 +98,7 @@ export default {
             });
 
             await InteractionHelper.safeEditReply(interaction, {
-                embeds: [createEmbed({ title: null, description: null })
-                    .setColor(0xFEE75C)
+                embeds: [createEmbed({ title: null, description: null, color: 'warning' })
                     .setAuthor({ name: '👢 Member Kicked', iconURL: targetUser.displayAvatarURL({ size: 64 }) })
                     .setThumbnail(targetUser.displayAvatarURL({ size: 128, dynamic: true }))
                     .addFields(

@@ -24,8 +24,7 @@ export default {
 
             const hasServerAvatar = !!serverUrl && serverUrl !== globalUrl;
 
-            const embed = createEmbed({ title: null, description: null })
-                .setColor(0x5865F2)
+            const embed = createEmbed({ title: null, description: null, color: 'blurple' })
                 .setAuthor({ name: `${user.tag}'s Avatar`, iconURL: user.displayAvatarURL({ size: 64 }) })
                 .setImage(hasServerAvatar ? serverUrl : globalUrl)
                 .setTimestamp();

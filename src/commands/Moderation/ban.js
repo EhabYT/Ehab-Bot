@@ -52,12 +52,11 @@ export default {
             // DM user before banning (they lose server access after)
             if (!silent) {
                 await user.send({
-                    embeds: [createEmbed({ title: null, description: null })
-                        .setColor(0xED4245)
-                        .setAuthor({
-                            name: `🔨 You have been banned from ${guild.name}`,
-                            iconURL: guild.iconURL({ size: 64 }) ?? undefined,
-                        })
+                embeds: [createEmbed({ title: null, description: null, color: 'error' })
+                    .setAuthor({
+                        name: `🔨 You have been banned from ${guild.name}`,
+                        iconURL: guild.iconURL({ size: 64 }) ?? undefined,
+                    })
                         .addFields(
                             { name: '📝 Reason',   value: reason,                  inline: false },
                             { name: '🛡️ Banned by', value: interaction.user.tag,   inline: true  },
@@ -84,8 +83,7 @@ export default {
                 await removeTempBan(guild.id, user.id).catch(() => null);
             }
 
-            const responseEmbed = createEmbed({ title: null, description: null })
-                .setColor(0xED4245)
+            const responseEmbed = createEmbed({ title: null, description: null, color: 'error' })
                 .setAuthor({ name: '🔨 Member Banned', iconURL: user.displayAvatarURL({ size: 64 }) })
                 .setThumbnail(user.displayAvatarURL({ size: 128, dynamic: true }))
                 .addFields(

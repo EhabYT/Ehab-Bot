@@ -158,8 +158,7 @@ export default {
                 : '';
 
             // ── Build embed ────────────────────────────────────────────────
-            const embed = createEmbed({ title: null, description: null })
-                .setColor(0x5865F2)
+            const embed = createEmbed({ title: null, description: null, color: 'blurple' })
                 .setAuthor({
                     name: `🛡️ Moderation Leaderboard — ${interaction.guild.name}`,
                     iconURL: interaction.guild.iconURL({ size: 64 }) ?? undefined,

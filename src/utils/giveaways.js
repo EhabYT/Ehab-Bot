@@ -1,7 +1,7 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
 import { logger } from './logger.js';
 import { TitanBotError, ErrorTypes } from './errorHandler.js';
-import { unwrapReplitData } from './database.js';
+import { unwrapData } from './database.js';
 import { 
     createGiveawayEmbed as createGiveawayEmbedService,
     createGiveawayButtons as createGiveawayButtonsService,
@@ -50,7 +50,7 @@ export async function getGuildGiveaways(client, guildId) {
 
         const key = giveawayKey(guildId);
         const giveaways = await client.db.get(key, {});
-        const unwrappedGiveaways = unwrapReplitData(giveaways);
+        const unwrappedGiveaways = unwrapData(giveaways);
         
         
         if (typeof unwrappedGiveaways === 'object' && !Array.isArray(unwrappedGiveaways)) {

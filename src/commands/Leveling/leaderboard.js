@@ -4,6 +4,7 @@
 
 
 import { SlashCommandBuilder, EmbedBuilder, MessageFlags } from 'discord.js';
+import { getColor } from '../../config/bot.js';
 import { logger } from '../../utils/logger.js';
 import { handleInteractionError, TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 import { getLeaderboard, getLevelingConfig, getXpForLevel } from '../../services/leveling.js';
@@ -32,7 +33,7 @@ export default {
         await InteractionHelper.safeEditReply(interaction, {
           embeds: [
             new EmbedBuilder()
-              .setColor('#f1c40f')
+              .setColor(getColor('gold'))
               .setDescription('The leveling system is currently disabled on this server.')
           ],
           flags: MessageFlags.Ephemeral
@@ -52,7 +53,7 @@ export default {
 
       const embed = new EmbedBuilder()
         .setTitle('🏆 Level Leaderboard')
-        .setColor('#2ecc71')
+        .setColor(getColor('emerald'))
         .setDescription("Top 10 most active members in this server:")
         .setTimestamp();
 

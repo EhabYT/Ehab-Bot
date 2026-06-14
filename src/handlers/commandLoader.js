@@ -304,20 +304,24 @@ const registeredNames = new Set();
 
 export async function reloadCommand(client, commandName) {
     const command = client.commands.get(commandName);
-    
+
     if (!command) {
         return { success: false, message: `Command "${commandName}" not found` };
     }
-    
+
     try {
         const commandPath = path.resolve(command.filePath);
         const moduleUrl = pathToFileURL(commandPath);
         moduleUrl.searchParams.set('t', Date.now().toString());
 
-        const newCommand = (await import(moduleUrl.href)).default;
-        
+        const imported = await import(moduleUrl.href);
+        const newCommand = imported.default || imported;
+
+        newCommand.category = command.category;
+        newCommand.filePath = command.filePath;
+
         client.commands.set(commandName, newCommand);
-        
+
         logger.info(`Reloaded command: ${commandName}`);
         return { success: true, message: `Successfully reloaded command "${commandName}"` };
     } catch (error) {

@@ -26,8 +26,7 @@ export default {
             const botLatency = Date.now() - sentAt;
             const wsLatency  = Math.round(interaction.client.ws.ping);
 
-            const embed = createEmbed({ title: null, description: null })
-                .setColor(botLatency < 200 ? 0x57F287 : botLatency < 400 ? 0xFEE75C : 0xED4245)
+            const embed = createEmbed({ title: null, description: null, color: botLatency < 200 ? 'success' : botLatency < 400 ? 'warning' : 'error' })
                 .setAuthor({ name: '🏓 Pong!' })
                 .addFields(
                     { name: '📡 Round-trip Latency', value: latencyBar(botLatency), inline: false },

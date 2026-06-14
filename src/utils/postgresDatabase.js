@@ -858,7 +858,13 @@ class PostgreSQLDatabase {
                         `SELECT data FROM ${pgConfig.tables.giveaways} WHERE guild_id = $1`,
                         [parsedKey.guildId]
                     );
-                    return giveawayResult.rows.map(row => row.data);
+                    const giveaways = {};
+                    for (const row of giveawayResult.rows) {
+                        if (row.data && row.data.messageId) {
+                            giveaways[row.data.messageId] = row.data;
+                        }
+                    }
+                    return giveaways;
                 
                 case 'welcome_config':
                     const welcomeResult = await this.pool.query(

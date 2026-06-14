@@ -109,6 +109,9 @@ export const botConfig = {
       fuchsia: "#EB459E",
       red: "#ED4245",
       black: "#000000",
+      orange: "#FFA500",
+      gold: "#f1c40f",
+      emerald: "#2ecc71",
 
       // Feature-specific colors.
       giveaway: {

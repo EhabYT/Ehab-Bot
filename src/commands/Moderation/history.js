@@ -142,8 +142,7 @@ export default {
             const isSelf = targetUser.id === interaction.user.id;
             const totalStr = (totals.bans + totals.kicks + totals.timeouts + totals.warns + totals.unbans + totals.untimeouts);
 
-            const embed = createEmbed({ title: null, description: null })
-                .setColor(0x5865F2)
+            const embed = createEmbed({ title: null, description: null, color: 'blurple' })
                 .setAuthor({
                     name: `📋 Mod History — ${targetUser.tag}${isSelf ? ' (you)' : ''}`,
                     iconURL: targetUser.displayAvatarURL({ size: 64 }),

@@ -117,8 +117,7 @@ export default {
             // DM the user
             if (!silent) {
                 await targetUser.send({
-                    embeds: [createEmbed({ title: null, description: null })
-                        .setColor(0xFFA500)
+                    embeds: [createEmbed({ title: null, description: null, color: 'orange' })
                         .setAuthor({
                             name: `⏱️ You have been timed out in ${guild.name}`,
                             iconURL: guild.iconURL({ size: 64 }) ?? undefined,
@@ -134,8 +133,7 @@ export default {
                 }).catch(() => null);
             }
 
-            const responseEmbed = createEmbed({ title: null, description: null })
-                .setColor(0xFFA500)
+            const responseEmbed = createEmbed({ title: null, description: null, color: 'orange' })
                 .setAuthor({ name: '⏱️ Member Timed Out', iconURL: targetUser.displayAvatarURL({ size: 64 }) })
                 .setThumbnail(targetUser.displayAvatarURL({ size: 128, dynamic: true }))
                 .addFields(

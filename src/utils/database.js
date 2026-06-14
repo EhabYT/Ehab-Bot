@@ -245,14 +245,14 @@ export async function insertVerificationAudit(record) {
  * @param {any} data - Data to unwrap
  * @returns {any} Unwrapped data
  */
-export function unwrapReplitData(data) {
+export function unwrapData(data) {
     if (
         typeof data === "object" &&
         data !== null &&
         data.ok !== undefined &&
         data.value !== undefined
     ) {
-        return unwrapReplitData(data.value);
+        return unwrapData(data.value);
     }
     return data;
 }
@@ -274,7 +274,7 @@ export async function getGuildConfig(client, guildId, context = {}) {
 
         const configKey = getGuildConfigKey(guildId);
         const rawConfig = await client.db.get(configKey, {});
-        const cleanedConfig = unwrapReplitData(rawConfig);
+        const cleanedConfig = unwrapData(rawConfig);
 
         return normalizeGuildConfig(cleanedConfig, DEFAULT_GUILD_CONFIG);
     } catch (error) {
@@ -359,7 +359,7 @@ export async function getGuildBirthdays(client, guildId) {
         }
 
         const rawData = await client.db.get(key, {});
-        return unwrapReplitData(rawData) || {};
+        return unwrapData(rawData) || {};
     } catch (error) {
         logger.error(`Error retrieving birthdays for guild ${guildId}:`, error);
         return {};
@@ -450,7 +450,7 @@ export async function getGuildGiveaways(client, guildId) {
         }
 
         const giveaways = await client.db.get(key, {});
-        return unwrapReplitData(giveaways) || {};
+        return unwrapData(giveaways) || {};
     } catch (error) {
         logger.error(`Error getting giveaways for guild ${guildId}:`, error);
         return {};
@@ -797,7 +797,7 @@ export async function getWelcomeConfig(client, guildId) {
     const key = getWelcomeConfigKey(guildId);
     try {
         const config = await client.db.get(key, {});
-        const unwrapped = unwrapReplitData(config);
+        const unwrapped = unwrapData(config);
         return normalizeWelcomeConfig(unwrapped);
     } catch (error) {
         logger.error(`Error getting welcome config for guild ${guildId}:`, error);
@@ -1040,7 +1040,7 @@ export async function getLeaderboard(client, guildId, limit = 10) {
                 const data = await client.db.get(key);
                 if (!data) return null;
                 
-                const unwrapped = unwrapReplitData(data);
+                const unwrapped = unwrapData(data);
                 return {
                     userId,
                     xp: unwrapped.xp || 0,
@@ -1095,7 +1095,7 @@ export async function getApplicationRoles(client, guildId) {
 
         const key = getApplicationRolesKey(guildId);
         const roles = await client.db.get(key, []);
-        const unwrappedRoles = unwrapReplitData(roles);
+        const unwrappedRoles = unwrapData(roles);
         return Array.isArray(unwrappedRoles) ? unwrappedRoles : [];
     } catch (error) {
         logger.error(`Error getting application roles for guild ${guildId}:`, error);
@@ -1179,7 +1179,7 @@ export async function getApplicationSettings(client, guildId) {
     const key = getApplicationSettingsKey(guildId);
     try {
         const settings = await client.db.get(key, {});
-        const unwrapped = unwrapReplitData(settings);
+        const unwrapped = unwrapData(settings);
         
         const defaultSettings = {
             enabled: false,
@@ -1280,7 +1280,7 @@ export async function deleteApplication(client, guildId, applicationId, userIdHi
     const key = getApplicationKey(guildId, applicationId);
 
     try {
-        const existing = unwrapReplitData(await client.db.get(key, null));
+        const existing = unwrapData(await client.db.get(key, null));
         const userId = userIdHint || existing?.userId || null;
 
         await client.db.delete(key);
@@ -1288,7 +1288,7 @@ export async function deleteApplication(client, guildId, applicationId, userIdHi
         if (userId) {
             const userKey = getUserApplicationsKey(guildId, userId);
             const userApplications = await client.db.get(userKey, []);
-            const unwrapped = unwrapReplitData(userApplications);
+            const unwrapped = unwrapData(userApplications);
             const ids = Array.isArray(unwrapped) ? unwrapped : [];
             const filtered = ids.filter(id => id !== applicationId);
             await client.db.set(userKey, filtered);
@@ -1327,7 +1327,7 @@ export async function cleanupExpiredApplications(client, guildId) {
         let removed = 0;
 
         for (const key of applicationKeys) {
-            const app = unwrapReplitData(await client.db.get(key, null));
+            const app = unwrapData(await client.db.get(key, null));
             if (!app) {
                 continue;
             }
@@ -1382,7 +1382,7 @@ export async function getApplicationRoleSettings(client, guildId, roleId) {
 
         const key = getApplicationRoleSettingsKey(guildId, roleId);
         const settings = await client.db.get(key, {});
-        return unwrapReplitData(settings) || { questions: null, logChannelId: null };
+        return unwrapData(settings) || { questions: null, logChannelId: null };
     } catch (error) {
         logger.error(`Error getting application role settings for ${guildId}:${roleId}:`, error);
         return { questions: null, logChannelId: null };
@@ -1453,7 +1453,7 @@ status: 'pending',
         
         const userKey = getUserApplicationsKey(guildId, userId);
         const userApplications = await client.db.get(userKey, []);
-        const unwrappedApplications = unwrapReplitData(userApplications);
+        const unwrappedApplications = unwrapData(userApplications);
         
         const applicationsArray = Array.isArray(unwrappedApplications) ? unwrappedApplications : [];
         applicationsArray.push(applicationId);
@@ -1482,7 +1482,7 @@ export async function getApplication(client, guildId, applicationId) {
     try {
         await cleanupExpiredApplications(client, guildId);
         const application = await client.db.get(key, null);
-        return unwrapReplitData(application);
+        return unwrapData(application);
     } catch (error) {
         logger.error(`Error getting application ${applicationId} in guild ${guildId}:`, error);
         return null;
@@ -1537,7 +1537,7 @@ export async function getUserApplications(client, guildId, userId) {
         await cleanupExpiredApplications(client, guildId);
 
         const applicationIds = await client.db.get(userKey, []);
-        const unwrappedIds = unwrapReplitData(applicationIds);
+        const unwrappedIds = unwrapData(applicationIds);
         
         const idsArray = Array.isArray(unwrappedIds) ? unwrappedIds : [];
         
@@ -1597,7 +1597,7 @@ export async function getApplications(client, guildId, filters = {}) {
         
         const applicationPromises = applicationKeys.map(key => client.db.get(key));
         let applications = (await Promise.all(applicationPromises))
-            .map(unwrapReplitData)
+            .map(unwrapData)
             .filter(Boolean);
         
         if (status) {
@@ -1657,7 +1657,7 @@ export async function getModlogSettings(client, guildId) {
     const key = getModlogSettingsKey(guildId);
     try {
         const settings = await client.db.get(key, {});
-        const unwrapped = unwrapReplitData(settings);
+        const unwrapped = unwrapData(settings);
         
         const defaultSettings = {
             enabled: false,
@@ -1856,7 +1856,7 @@ export async function getModlogEntry(client, guildId, caseId) {
     const key = getModlogEntryKey(guildId, caseId);
     try {
         const entry = await client.db.get(key, null);
-        return unwrapReplitData(entry);
+        return unwrapData(entry);
     } catch (error) {
         logger.error(`Error getting modlog entry ${caseId} in guild ${guildId}:`, error);
         return null;
@@ -1943,7 +1943,7 @@ export async function getModlogEntries(client, guildId, filters = {}) {
         
         const entryPromises = keys.map(key => client.db.get(key));
         let entries = (await Promise.all(entryPromises))
-            .map(unwrapReplitData)
+            .map(unwrapData)
             .filter(Boolean);
         
         if (userId) {
@@ -2009,7 +2009,7 @@ export async function getJoinToCreateConfig(client, guildId) {
     const key = getJoinToCreateConfigKey(guildId);
     try {
         const config = await client.db.get(key, {});
-        const unwrapped = unwrapReplitData(config);
+        const unwrapped = unwrapData(config);
         
         return {
             enabled: unwrapped.enabled || false,

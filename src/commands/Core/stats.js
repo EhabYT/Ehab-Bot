@@ -34,8 +34,7 @@ export default {
             const shardCount   = client.shard?.count ?? 1;
             const nodeVersion  = process.version;
 
-            const embed = createEmbed({ title: null, description: null })
-                .setColor(0x5865F2)
+            const embed = createEmbed({ title: null, description: null, color: 'blurple' })
                 .setAuthor({ name: '📊 Bot Statistics', iconURL: client.user.displayAvatarURL({ size: 64 }) })
                 .setThumbnail(client.user.displayAvatarURL({ size: 256 }))
                 .addFields(

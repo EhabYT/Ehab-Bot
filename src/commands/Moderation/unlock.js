@@ -53,8 +53,7 @@ export default {
 
             // Visible notice in the unlocked channel
             await channel.send({
-                embeds: [createEmbed({ title: null, description: null })
-                    .setColor(0x57F287)
+                embeds: [createEmbed({ title: null, description: null, color: 'success' })
                     .setAuthor({ name: '🔓 Channel Unlocked' })
                     .setDescription(`This channel has been unlocked by ${interaction.user}.\n**Reason:** ${reason}`)
                     .setTimestamp()
@@ -74,8 +73,7 @@ export default {
             });
 
             await InteractionHelper.safeEditReply(interaction, {
-                embeds: [createEmbed({ title: null, description: null })
-                    .setColor(0x57F287)
+                embeds: [createEmbed({ title: null, description: null, color: 'success' })
                     .setAuthor({ name: '🔓 Channel Unlocked' })
                     .addFields(
                         { name: '📍 Channel',     value: `${channel}`,          inline: true  },

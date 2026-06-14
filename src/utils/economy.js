@@ -69,7 +69,7 @@ export function getMaxBankCapacity(userData) {
 
 
 export function formatCurrency(amount) {
-    return `${amount.toLocaleString()} ${ECONOMY_CONFIG.currency || 'coins'}`;
+    return `${amount.toLocaleString()} ${ECONOMY_CONFIG.currency?.name || 'coins'}`;
 }
 
 

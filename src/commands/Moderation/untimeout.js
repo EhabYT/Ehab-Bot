@@ -50,12 +50,11 @@ export default {
             // DM the user
             if (notify) {
                 await targetUser.send({
-                    embeds: [createEmbed({ title: null, description: null })
-                        .setColor(0x57F287)
-                        .setAuthor({
-                            name: `✅ Your timeout in ${guild.name} has been lifted`,
-                            iconURL: guild.iconURL({ size: 64 }) ?? undefined,
-                        })
+                embeds: [createEmbed({ title: null, description: null, color: 'success' })
+                    .setAuthor({
+                        name: `✅ Your timeout in ${guild.name} has been lifted`,
+                        iconURL: guild.iconURL({ size: 64 }) ?? undefined,
+                    })
                         .addFields(
                             { name: '📝 Reason',    value: reason,                 inline: false },
                             { name: '🛡️ Lifted by', value: interaction.user.tag,  inline: true  },
@@ -66,10 +65,8 @@ export default {
             }
 
             await InteractionHelper.safeEditReply(interaction, {
-                embeds: [createEmbed({ title: null, description: null })
-                    .setColor(0x57F287)
-                    .setAuthor({ name: '✅ Timeout Removed', iconURL: targetUser.displayAvatarURL({ size: 64 }) })
-                    .setThumbnail(targetUser.displayAvatarURL({ size: 128, dynamic: true }))
+                embeds: [createEmbed({ title: null, description: null, color: 'success' })
+                    .setAuthor({ name: '🔊 Timeout Removed' })
                     .addFields(
                         { name: '👤 Member',     value: `${targetUser} (\`${targetUser.tag}\`)`, inline: true  },
                         { name: '📝 Reason',     value: reason,                                   inline: false },

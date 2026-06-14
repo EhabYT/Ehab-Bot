@@ -24,7 +24,7 @@ export function isAdmin(member) {
 
 export function isModerator(member) {
   if (!member) return false;
-  return member.permissions.has([
+  return member.permissions.any([
     PermissionFlagsBits.Administrator,
     PermissionFlagsBits.ManageGuild
   ]);

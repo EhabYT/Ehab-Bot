@@ -112,13 +112,12 @@ export default {
             const age        = ageDays(guild.createdAt);
 
             // ── Build embed ──────────────────────────────────────────────
-            const embed = createEmbed({ title: null, description: null })
+            const embed = createEmbed({ title: null, description: null, color: 'blurple' })
                 .setAuthor({
                     name: guild.name,
                     iconURL: guild.iconURL({ size: 64 }) ?? undefined,
                 })
-                .setThumbnail(guild.iconURL({ size: 256, dynamic: true }))
-                .setColor(0x5865F2);
+                .setThumbnail(guild.iconURL({ size: 256, dynamic: true }));
 
             // Server description
             if (fullGuild.description) {

@@ -120,8 +120,7 @@ export default {
                 attachments: 'With attachments', links: 'With links', embeds: 'Embeds only',
             }[filter] ?? filter;
 
-            const responseEmbed = createEmbed({ title: null, description: null })
-                .setColor(0x5865F2)
+            const responseEmbed = createEmbed({ title: null, description: null, color: 'blurple' })
                 .setAuthor({ name: '🗑️ Messages Purged' })
                 .addFields(
                     { name: '📍 Channel',  value: `${channel}`,                                inline: true  },
